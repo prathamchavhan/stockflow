@@ -3,7 +3,7 @@ from datetime import datetime
 
 db = SQLAlchemy()
 
-# ✅ Company
+
 class Company(db.Model):
     __tablename__ = 'companies'
 
@@ -14,7 +14,7 @@ class Company(db.Model):
     products = db.relationship('Product', backref='company', lazy=True)
 
 
-# ✅ Warehouse
+
 class Warehouse(db.Model):
     __tablename__ = 'warehouses'
 
@@ -24,7 +24,7 @@ class Warehouse(db.Model):
     company_id = db.Column(db.Integer, db.ForeignKey('companies.id'), nullable=False)
 
 
-# ✅ Product
+
 class Product(db.Model):
     __tablename__ = 'products'
 
@@ -38,7 +38,6 @@ class Product(db.Model):
     company_id = db.Column(db.Integer, db.ForeignKey('companies.id'), nullable=False)
 
 
-# ✅ Inventory (IMPORTANT)
 class Inventory(db.Model):
     __tablename__ = 'inventory'
 
@@ -53,7 +52,6 @@ class Inventory(db.Model):
     warehouse = db.relationship('Warehouse')
 
 
-# ✅ Inventory Logs (tracking changes)
 class InventoryLog(db.Model):
     __tablename__ = 'inventory_logs'
 
@@ -65,7 +63,7 @@ class InventoryLog(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 
-# ✅ Supplier
+
 class Supplier(db.Model):
     __tablename__ = 'suppliers'
 
@@ -74,7 +72,7 @@ class Supplier(db.Model):
     contact_email = db.Column(db.String(100))
 
 
-# ✅ Product-Supplier Mapping
+
 class ProductSupplier(db.Model):
     __tablename__ = 'product_suppliers'
 
@@ -86,7 +84,7 @@ class ProductSupplier(db.Model):
     supplier = db.relationship('Supplier')
 
 
-# ✅ Bundles
+
 class ProductBundle(db.Model):
     __tablename__ = 'product_bundles'
 
